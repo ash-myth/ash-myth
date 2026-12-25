@@ -8,6 +8,7 @@
   <a href="https://leetcode.com/u/ash-myth/"><img src="https://img.shields.io/badge/LeetCode-FFA116?style=flat-square&logo=leetcode&logoColor=black" alt="LeetCode" /></a>
   <a href="mailto:ashmit.chatterjee@gmail.com"><img src="https://img.shields.io/badge/Email-D14836?style=flat-square&logo=gmail&logoColor=white" alt="Email" /></a>
   <a href="https://drive.google.com/file/d/1EoN5iK2W9LIhbxiA475SmR4dkvYoP_Na/view?usp=sharing"><img src="https://img.shields.io/badge/Resume-10B981?style=flat-square&logo=googledrive&logoColor=white" alt="Resume" /></a>
+  <a href="https://huggingface.co/ash-myth"><img src="https://img.shields.io/badge/Hugging%20Face-FFD21E?style=flat-square&logo=huggingface&logoColor=black" alt="Hugging Face" /></a>
 </p>
 
 <p align="center">
@@ -47,7 +48,7 @@
 | System | Architecture & Implementation | Measured Benchmarks | Stack | Links |
 |:---|:---|:---|:---|:---:|
 | **[AdaptLearn AI](https://github.com/ash-myth/adaptive-learning-ai)** | Multi-stage course recommendation engine indexing 13,618 courses across 6 platforms. SBERT + BM25 dual candidate retrieval, continuous 5-step α-ramp NMF collaborative filtering, and topological prerequisite DAG gating. | **64.6% CV Acc** (5-class difficulty)<br>**71.8% Acc** (Dropout risk)<br>**0.5761** CF RMSE<br>**13,618** Courses indexed | `FastAPI` `SBERT` `NMF` `HistGBM` `PyTorch` | [Repo](https://github.com/ash-myth/adaptive-learning-ai) |
-| **[Hindi ML Assistant](https://github.com/ash-myth/ml-course-assistant)** | Cross-lingual spoken RAG over 38 Hindi ML lectures (17,619 timestamped Whisper chunks). Two-stage FAISS (384D) + Cross-Encoder reranking with ±30s chunk expansion. | **80% Hit@3** (50-query test suite)<br>**p95 839ms** latency<br>**17,619** Chunks transcribed<br>CI gate on Hit@3 ≥ 0.75 | `FastAPI` `FAISS` `Whisper` `LangSmith` `Docker` | [Repo](https://github.com/ash-myth/ml-course-assistant) · [Live](https://ash-myth.github.io/ml-course-assistant) |
+| **[Multilingual ML Lecture RAG](https://github.com/ash-myth/ml-course-assistant)** | Cross-lingual video-lecture RAG over 107 ML & STEM lectures (5 instructors, 31.88 hrs, 7,646 `hier20_90` chunks + 90s `parent_text`) in EN, Hinglish & Hindi — zero translation LLM. Fine-tuned `e5-small` (118M), script-gated BM25 RRF, windowed `mmarco` reranking (`-10/+35s`, 45s dedup, rel-gate div), verbatim citation verification & ONNX INT8 export. | **72.5% ML H@3** (`n=603` v2.1; 72.1% raw top-3)<br>**5.3% → 78.9%** native HI H@3 (15×, `n=38`)<br>**73.3%** blind human rel · **100%** verbatim cites<br>**5.8× faster** ONNX INT8 (5.13 ms p50) | `FastAPI` `FAISS` `BM25` `PyTorch` `ONNX` `Whisper` | [Repo](https://github.com/ash-myth/ml-course-assistant) · [Live](https://ash-myth.github.io/ml-course-assistant) · [Dataset](https://huggingface.co/datasets/ash-myth/multilingual-ml-lecture-rag-bench) |
 | **[AutoEDA Pro](https://github.com/ash-myth/autoeda-pro)** | Automated EDA & AutoML pipeline benchmarking 6 Scikit-learn models with auto task routing. Passes pre-computed Pearson & Spearman correlation suspect pairs as grounded context to a Groq Llama 3.3-70B analyst layer. | **73.7% Acc** on Titanic baseline<br>**0–100** Quality score<br>ReportLab PDF export | `Streamlit` `Scikit-learn` `Groq API` `ReportLab` | [Repo](https://github.com/ash-myth/autoeda-pro) · [Live](https://autoeda-pro-ashmitchatterjee.streamlit.app/) |
 | **[SCATT Analyser](https://github.com/ash-myth/scatt_analyser)** | Session intelligence tool for 10m rifle athletes. Reverse-engineered proprietary zlib-compressed `.scatt-expert` SQLite binary blobs; extracted scorecards and hold stability metrics with OpenCV and Tesseract OCR. | **35+ Sessions** parsed<br>Shot archetype clustering<br>Fatigue-delta tracking | `OpenCV` `Tesseract` `Streamlit` `SQLite` | [Repo](https://github.com/ash-myth/scatt_analyser) · [Live](https://scattanalyser-ashmit.streamlit.app/) |
 | **[AI Resume Matcher](https://github.com/ash-myth/AI_Resume_Ranker)** | Semantic candidate-to-job matching pipeline using BERT embeddings and rule-based NER to extract technical skills and compute cosine similarity against job descriptions. | **100+** Skills extracted<br>Evaluated on 50+ test resumes<br>Real-time Streamlit scoring | `BERT` `Sentence-Transformers` `Streamlit` `NLP` | [Repo](https://github.com/ash-myth/AI_Resume_Ranker) · [Live](https://resume-ranker-ashmitchatterjee.streamlit.app/) |
@@ -62,7 +63,7 @@
 </p>
 
 - **Languages & Core:** Python, C++, SQL, Bash, Git, Linux
-- **ML, NLP & Retrieval:** PyTorch, Scikit-learn, Sentence-Transformers, FAISS, Cross-Encoders, Hugging Face, Whisper
+- **ML, NLP & Retrieval:** PyTorch, Scikit-learn, Sentence-Transformers, FAISS, BM25, Cross-Encoders, ONNX Runtime, MLflow, Hugging Face, Whisper
 - **Backend & Cloud:** FastAPI, Docker, Redis (Pub/Sub), Microsoft Azure (DP-100), PostgreSQL, Streamlit
 
 ---
